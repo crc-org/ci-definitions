@@ -71,7 +71,7 @@ spec:
       tar -xvf test-result.tar
       ls qe-results
   - name: import
-    image: quay.io/crc-org/reportportal:v1.0.0 #v0.0.5
+    image: quay.io/crc-org/reportportal:v1.0.1 #v0.0.5
     imagePullPolicy: Always
     volumeMounts:
       - name: reportportal-credentials
