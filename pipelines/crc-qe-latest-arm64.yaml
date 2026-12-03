@@ -167,7 +167,7 @@ spec:
           - name: url
             value: https://github.com/redhat-developer/mapt.git
           - name: revision
-            value: v0.12.1
+            value: v0.14.7
           - name: pathInRepo
             value: tkn/infra-aws-fedora.yaml
       params:
@@ -446,7 +446,7 @@ spec:
           - name: url
             value: https://github.com/redhat-developer/mapt.git
           - name: revision
-            value: v0.12.1
+            value: v0.14.7
           - name: pathInRepo
             value: tkn/infra-aws-fedora.yaml
       params:
