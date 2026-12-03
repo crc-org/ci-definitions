@@ -246,6 +246,13 @@ spec:
               -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
               ${TARGET_HOST_USERNAME}@${TARGET_HOST} 'rm ~/.crc/crc.json' | true
         fi
+      resources:
+        requests:
+          memory: "50Mi"
+          cpu: "5m"
+        limits:
+          memory: "70Mi"
+          cpu: "10m"
     - name: integration
       image: quay.io/crcont/crc-integration:v$(params.crc-version)-$(params.os)-$(params.arch)
       imagePullPolicy: Always  

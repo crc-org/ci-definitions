@@ -101,9 +101,16 @@ spec:
     volumeMounts:
       - name: v-image-asset
         mountPath: /workspace
-    args: 
+    args:
       - pull
-      - $(params.asset-oras-address) 
+      - $(params.asset-oras-address)
+    resources:
+      requests:
+        memory: "100Mi"
+        cpu: "50m"
+      limits:
+        memory: "500Mi"
+        cpu: "250m"
   - name: get-image-content
     image: $(params.asset-image-address)
     when:
@@ -117,6 +124,13 @@ spec:
       #!/bin/bash
       set -x
       cp $(params.asset-image-path)/$(params.asset-name) /opt/asset/
+    resources:
+      requests:
+        memory: "100Mi"
+        cpu: "50m"
+      limits:
+        memory: "256Mi"
+        cpu: "250m"
 
   - name: preparer
     image: quay.io/crc-org/ci-crc-support:v2.0.0-dev-$(params.os) 

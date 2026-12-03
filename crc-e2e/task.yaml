@@ -230,6 +230,13 @@ spec:
               -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
               ${TARGET_HOST_USERNAME}@${TARGET_HOST} 'rm ~/.crc/crc.json' | true
         fi
+      resources:
+        requests:
+          memory: "50Mi"
+          cpu: "5m"
+        limits:
+          memory: "70Mi"
+          cpu: "10m"
     - name: integration
       image: quay.io/crcont/crc-integration:v$(params.crc-version)-$(params.os)-$(params.arch)
       imagePullPolicy: Always  
@@ -323,3 +330,10 @@ spec:
         tag=$(date +"%y-%m-%d")-$(params.os)-$(params.arch)-$(params.workspace-resources-path)
         oras push quay.io/crcont/test-result:${tag} test-result.tar
         echo -n "quay.io/crcont/test-result:${tag}" | tee $(results.result-oras-image.path)
+      resources:
+        requests:
+          memory: "100Mi"
+          cpu: "50m"
+        limits:
+          memory: "256Mi"
+          cpu: "200m"
