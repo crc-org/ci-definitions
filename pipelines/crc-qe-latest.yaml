@@ -339,10 +339,11 @@ spec:
               # $2 asset name
               check_asset() {
                 url="${1}/${2}"
-                response_code=$(curl -o /dev/null --silent -Iw '%{http_code}' "${url}")
+                response_code=$(curl --connect-timeout 10 -o /dev/null --silent -Iw '%{http_code}' "${url}") || response_code=000
                 while [ $(params.loop) == "true" ] && [ ${response_code} -ne 200 ]
                 do
-                  response_code=$(curl -o /dev/null --silent -Iw '%{http_code}' "${url}")
+                  sleep 10
+                  response_code=$(curl --connect-timeout 10 -o /dev/null --silent -Iw '%{http_code}' "${url}") || response_code=000
                 done
                 if [ ${response_code} -ne 200 ]; then
                   echo "False"
