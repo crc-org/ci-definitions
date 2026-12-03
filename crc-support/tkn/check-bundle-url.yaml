@@ -24,6 +24,13 @@ spec:
     - name: bundle-name
     - name: bundle-shasumfile
       default: sha256sum.txt
+    - name: required
+      description: |
+        When "false" the urls are not checked and the primary url is returned
+        as the result. Use it when the bundle location cannot be reached from
+        the cluster and is only reachable from the target hosts, i.e. the
+        crcqe-asia s3 bucket used by the linux-arm64 tests.
+      default: "true"
   results:
     - name: bundle-base-url
       description: First available bundle directory
@@ -49,6 +56,13 @@ spec:
             --output /dev/null --write-out '%{http_code}' "$1") || return 1
           [[ "$status" == 200 ]]
         }
+
+        if [ "$(params.required)" != "true" ]; then
+          base_url="${1%/}"
+          printf '%s' "$base_url" > "$(results.bundle-base-url.path)"
+          echo "Bundle url check disabled, using: $base_url"
+          exit 0
+        fi
 
         for base_url in "$@"; do
           base_url="${base_url%/}"
